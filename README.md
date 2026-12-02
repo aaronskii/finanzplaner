@@ -1,6 +1,6 @@
 # Finanzplaner 5.0
 
-Dein Monatsbudget, deine Sparraten und dein Notgroschen an einem Ort. Version 5.0 bringt eine klare Oberfläche in Schwarz und Weiß, kurze Beschriftungen und kompakte Bearbeitungsdialoge. Deine Planung bleibt im Browser. Der Finanzplaner verbindet sich nicht mit Banken und führt keine Zahlungen aus.
+Dein Monatsbudget, deine Sparraten und dein Notgroschen an einem Ort. Version 5.0 gliedert die Oberfläche in Schwarz und Weiß durch Abstände und kurze Überschriften. Bearbeitungsdialoge sind kompakter, Details lassen sich aufklappen. Deine Planung bleibt im Browser. Der Finanzplaner führt keine Zahlungen aus.
 
 **[App öffnen →](https://aaronskii.github.io/vermoegensaufbau/)**
 

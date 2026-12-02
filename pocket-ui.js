@@ -100,7 +100,7 @@ function planBudgetNotice(x){
  }
  if(saving){
   return planNotice('success',euro(amount/100)+' mehr für Wealth',
-   euro(amount/100)+' aus freien Essentials-Mitteln. '+euro(Math.max(0,x.remain.e))+' bleiben dort frei.');
+   'Aus freien Essentials-Mitteln. '+euro(Math.max(0,x.remain.e))+' bleiben dort frei.');
  }
  return planNotice('warning',euro(amount/100)+' aus Wealth für Essentials',
   'Für Wealth bleiben '+euro(x.b.g)+' Budget.');
@@ -158,6 +158,7 @@ plan=function(x){
 document.addEventListener('click',function(event){
  const button=event.target.closest('button');
  if(!button||!state||window.Vault?.locked)return;
+ if(button.dataset.action==='confirmclear')planSection='alltag';
  if(['alltag','etf','vorsorge'].includes(button.dataset.planSection)){
   planSection=button.dataset.planSection;
   if(!button.dataset.tab){render();document.querySelector('.fp-plan-tabs [aria-pressed="true"]')?.focus();}

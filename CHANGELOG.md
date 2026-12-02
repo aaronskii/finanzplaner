@@ -2,7 +2,7 @@
 
 ## 5.0.0
 
-- Neue Oberfläche in Schwarz und Weiß mit großen Beträgen, kompakten Listen und festem Menü.
+- Neue Oberfläche in Schwarz und Weiß mit großen Beträgen, kompakten Listen ohne Trennlinien und festem Menü.
 - Übersicht, Planung, Konten und Polster neu gegliedert; zusätzliche Details lassen sich bei Bedarf öffnen.
 - Eingabe-, Schutz- und Sicherungsdialoge sprachlich gekürzt und vereinheitlicht.
 - Name, Logo, Planungsfunktionen, Datenformat und App-Schutz bleiben erhalten.
