@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de" data-page="overview" data-palette="lavendel">
+<html lang="de" data-page="overview">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Finanzplaner">
@@ -20,20 +20,24 @@
 <script src="./offline.js" defer></script>
 </head>
 <body>
-<div class="app pocket-app" id="app-shell" hidden>
-<header class="pocket-topbar">
- <div class="pocket-brand"><img src="./icon-192.png" alt="" width="44" height="44"><span id="brandicon" hidden></span><span>Finanzplaner<span class="pocket-brand-note">Platz für dein Leben.</span></span></div>
- <div class="pocket-tools">
-  <button class="iconbtn" id="security-button" type="button" aria-label="App-Schutz verwalten" title="App-Schutz verwalten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
-  <button class="iconbtn" id="theme-button" type="button" data-action="theme" aria-label="Design wechseln" title="Design wechseln"></button>
-  <details class="pocket-more"><summary aria-label="Sicherungen und weitere Optionen" title="Sicherungen und weitere Optionen">•••</summary><div class="pocket-more-content"><button class="textbtn" type="button" data-action="export"><span id="exporticon"></span>Sicherung exportieren</button><button class="textbtn" type="button" data-action="import"><span id="importicon"></span>Sicherung importieren</button><button class="textbtn" type="button" data-action="clear">Mit eigenen Daten starten</button></div></details>
- </div>
+<div class="app fp-app" id="app-shell" hidden>
+<header class="fp-top">
+ <div class="fp-brand"><img src="./icon-192.png" alt="" width="34" height="34"><span id="brandicon" hidden></span><span>Finanzplaner</span></div>
+ <div class="fp-tools"><details class="fp-menu" id="app-options"><summary aria-label="Weitere Optionen" title="Weitere Optionen"><span id="options-icon" aria-hidden="true">···</span></summary>
+  <div class="fp-menu-panel">
+   <button class="fp-menu-item" id="security-button" type="button"><span id="fp-security-icon" aria-hidden="true"></span><span>App-Schutz</span></button>
+   <button class="fp-menu-item" id="theme-button" type="button" data-action="theme" aria-label="Design wechseln"><span id="fp-theme-icon" aria-hidden="true"></span><span>Design wechseln</span></button>
+   <button class="fp-menu-item" type="button" data-action="export"><span id="exporticon" aria-hidden="true"></span><span>Sicherung exportieren</span></button>
+   <button class="fp-menu-item" type="button" data-action="import"><span id="importicon" aria-hidden="true"></span><span>Sicherung importieren</span></button>
+   <button class="fp-menu-item" type="button" data-action="clear"><span id="fp-reset-icon" aria-hidden="true"></span><span>Mit eigenen Daten starten</span></button>
+  </div>
+ </details></div>
 </header>
-<div class="intro pocket-intro"><div><p class="eyebrow" id="eyebrow"></p><h1 id="pagetitle"></h1><p class="subtitle" id="pagesub"></p></div></div>
+<div class="fp-intro"><p id="eyebrow" hidden></p><h1 class="fp-page-heading" id="pagetitle"></h1><p id="pagesub" hidden></p></div>
 <div id="sample"></div>
 <main id="content"></main>
-<nav aria-label="Hauptnavigation" id="nav" class="pocket-dock"></nav>
-<footer class="pocket-footer"><p>Dein Plan. Dein Tempo. · Version 4.3<br><span id="saved" role="status"></span><span id="storagefoot" hidden></span></p><div class="offlinebar" role="status"><span id="offline-status">Offline-Nutzung wird vorbereitet …</span><button id="offline-retry" class="textbtn hidden" type="button">Erneut versuchen</button><button id="update-button" class="textbtn hidden" type="button">Update laden</button></div></footer>
+<nav aria-label="Hauptnavigation" id="nav" class="fp-bottom-nav"></nav>
+<footer class="fp-footer"><p><span id="saved" role="status"></span><span aria-hidden="true"> · </span>Version 5.0<span id="storagefoot" hidden></span></p><div class="offlinebar" role="status"><span id="offline-status">Offline-Modus wird geladen …</span><button id="offline-retry" class="textbtn hidden" type="button">Erneut versuchen</button><button id="update-button" class="textbtn hidden" type="button">Update laden</button></div></footer>
 </div>
 <div id="security-root" hidden></div>
 <div id="modalroot"></div><div id="toast" class="toast hidden" role="status"></div>
