@@ -1,4 +1,4 @@
-/* Pocket Lavendel · Finanzplaner 4.2.1
+/* Pocket Lavendel · Finanzplaner 4.3
  * Production theme; load after style.css.
  * Theme and page attributes live on html.
  */
@@ -110,7 +110,7 @@ button{cursor:pointer}
 .card{border:1px solid var(--line);box-shadow:none;border-radius:24px;padding:23px}
 .card h2{font-size:18px;font-weight:750;letter-spacing:-.4px}
 .card h3{font-size:13px}
-.grid,.forecast-separate{grid-template-columns:minmax(0,1fr);gap:16px}
+.grid{grid-template-columns:minmax(0,1fr);gap:16px}
 .stack{gap:16px}
 .sectionhead{margin-bottom:20px}
 .sub{font-size:11px;line-height:1.6}
@@ -143,14 +143,12 @@ button{cursor:pointer}
 .switchrow{min-height:54px;font-size:12px}
 .switchrow small{font-size:11px;line-height:1.6}
 .bar{background:#f0ebf4;height:7px}
-.chartlegend{font-size:11px}
-.forecast-panel .big{font-size:35px;letter-spacing:-1.2px}
-.chart{margin-top:25px}
+
+
 .autocard{gap:14px}
 .autocard .textbtn{flex-shrink:0}
-.forecasttile{background:#f8f5fb;border-color:var(--line)}
-.forecastgrid{gap:12px}
-.forecasttile .value{font-size:25px}
+
+
 .balancer{border-radius:19px}
 .balancer summary{background:#f5f0f8}
 .balancercontent{padding:18px}
@@ -201,7 +199,7 @@ a{color:#9474ad}
 .pocket-dock#nav{margin-top:22px}
 .card{padding:22px}
 .money{font-size:13px}
-.forecasttile .value{font-size:23px}
+
 }
 
 @media(max-width:430px){.pocket-app.app{padding:22px 16px 16px}
@@ -268,8 +266,8 @@ a{color:#9474ad}
 .tiny{font-size:11px}
 .twofields{gap:10px}
 .entrydetails{font-size:11px}
-.forecast-panel .big{font-size:30px}
-.forecasttile .value{font-size:20px}
+
+
 .budgetsetting{grid-template-columns:1fr}
 .pocket-free svg{width:15px;height:15px}
 }
@@ -288,7 +286,7 @@ a{color:#9474ad}
 .pocket-goal-reserve>strong{font-size:25px}
 .pocket-link{font-size:11px}
 .pocket-section-title h2{font-size:18px}
-.forecasttile .value{font-size:18px}
+
 .twofields{grid-template-columns:minmax(0,1fr)}
 }
 
@@ -322,7 +320,7 @@ html:root[data-theme="dark"] .segmented button{color:#c0aace}
 html:root[data-theme="dark"] .segmented button.active{background:#6c5381;color:#fff}
 html:root[data-theme="dark"] .status{background:#354136;color:#bacab2}
 html:root[data-theme="dark"] .status.hold{background:#4d4230;color:#e1cd9b}
-html:root[data-theme="dark"] .forecasttile,html:root[data-theme="dark"] .balancer summary{background:#3b3045}
+html:root[data-theme="dark"] .balancer summary{background:#3b3045}
 html:root[data-theme="dark"] .frequency input:checked+span{background:#4d3d5d;color:#dfc8f0}
 
 @media(prefers-reduced-motion:reduce){.pocket-budget,.pocket-goal{transition:none}
@@ -360,7 +358,7 @@ html:root[data-theme="dark"] .frequency input:checked+span{background:#4d3d5d;co
 .pocket-app .fp-plan-tabs{gap:7px}
 .pocket-app .fp-plan-tabs button{border-radius:15px;padding:11px 15px;min-height:44px;background:var(--card);color:var(--muted);font-weight:650}
 .pocket-app .fp-plan-tabs button[aria-pressed="true"]{background:var(--pocket-purple);border-color:transparent;color:var(--ink)}
-.pocket-app .fp-plan-grid,.pocket-app .forecast-separate{grid-template-columns:minmax(0,1fr);gap:16px}
+.pocket-app .fp-plan-grid{grid-template-columns:minmax(0,1fr);gap:16px}
 .pocket-app .fp-plan-grid>.card:first-child:last-child{max-width:none}
 
 @media(min-width:671px){.pocket-topbar{margin-bottom:26px}
@@ -379,7 +377,6 @@ html:root[data-theme="dark"] .frequency input:checked+span{background:#4d3d5d;co
 .pocket-distribute{margin-top:17px}
 .pocket-dock#nav{margin-top:21px}
 }
-
 
 
 /* Pocket palettes: colour overrides only. Load after the inherited Pocket styles. */
@@ -480,7 +477,7 @@ html:root[data-theme] .status{background:var(--pocket-mint);color:var(--pocket-g
 
 html:root[data-theme] .status.hold{background:var(--pocket-holdbg);color:var(--pocket-holdink)}
 
-html:root[data-theme] .bar,html:root[data-theme] .forecasttile,html:root[data-theme] .balancer summary{background:var(--pocket-soft)}
+html:root[data-theme] .bar,html:root[data-theme] .balancer summary{background:var(--pocket-soft)}
 
 html:root[data-theme] .accountheading .pill,html:root[data-theme] .stepnum{background:var(--pocket-soft);color:var(--pocket-accentink)}
 
@@ -506,78 +503,12 @@ html:root[data-theme] input{accent-color:var(--pocket-strong)}
 
 html:root[data-theme] input:focus-visible,html:root[data-theme] select:focus-visible,html:root[data-theme] textarea:focus-visible,html:root[data-theme] button:focus-visible,html:root[data-theme] summary:focus-visible{outline:3px solid var(--pocket-strong)!important;outline-offset:3px}
 
-html:root[data-theme] .pocket-horizon-control{margin:20px 0 8px;padding:16px 17px;background:var(--pocket-soft);border:1px solid var(--pocket-line);border-radius:17px}
-
-html:root[data-theme] .pocket-horizon-header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;font-weight:650;color:var(--pocket-ink)}
-
-html:root[data-theme] .pocket-horizon-header output{display:inline-flex;align-items:center;justify-content:center;min-width:66px;padding:6px 9px;border-radius:10px;background:var(--pocket-white);color:var(--pocket-accentink);font-size:13px;font-weight:750}
-
-html:root[data-theme] .pocket-horizon-control input[type="range"]{display:block;width:100%;height:30px;margin:10px 0 3px;padding:0;border:0;background:transparent;cursor:inherit;accent-color:var(--pocket-strong)}
-
-html:root[data-theme] .pocket-horizon-control input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:10px;background:linear-gradient(to right,var(--pocket-strong) 0 var(--range-progress,50%),var(--pocket-shadow) var(--range-progress,50%) 100%)}
-
-html:root[data-theme] .pocket-horizon-control input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-8px;background:var(--pocket-strong);border:3px solid var(--pocket-white);box-shadow:0 1px 5px #0002}
-
-html:root[data-theme] .pocket-horizon-control input[type="range"]{-webkit-appearance:none;appearance:none}
-
-html:root[data-theme] .pocket-horizon-control input[type="range"]::-moz-range-track{height:6px;border-radius:10px;background:var(--pocket-shadow)}
-
-html:root[data-theme] .pocket-horizon-control input[type="range"]::-moz-range-progress{height:6px;border-radius:10px;background:var(--pocket-strong)}
-
-html:root[data-theme] .pocket-horizon-control input[type="range"]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--pocket-strong);border:3px solid var(--pocket-white);box-shadow:0 1px 5px #0002}
-
-html:root[data-theme] .pocket-horizon-scale{display:flex;justify-content:space-between;gap:10px;color:var(--pocket-muted);font-size:11px;line-height:1.5}
-
 
 html:root .pocket-sticker{display:none!important}
 
 html:root .pocket-intro{justify-content:flex-start}
 
 html:root .pocket-intro h1,html:root .pocket-intro .subtitle{max-width:100%}
-
-html:root .pocket-projection-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-
-html:root .pocket-horizon-panel{min-width:0}
-
-html:root .pocket-horizon-control{padding:16px 18px;margin:20px 0;border-radius:18px;background:var(--soft)}
-
-html:root .pocket-horizon-header{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:12px}
-
-html:root .pocket-horizon-header label{font-weight:600;line-height:1.45}
-
-html:root .pocket-horizon-header output{font-size:16px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
-
-html:root .pocket-horizon-control input{display:block;margin:12px 0 5px;width:100%;min-height:32px}
-
-html:root .pocket-horizon-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-
-html:root .pocket-startvalue{margin:16px 0 24px;font-size:12px}
-
-html:root .pocket-startvalue summary,html:root .pocket-projection-notes summary{min-height:40px;display:flex;align-items:center;gap:8px}
-
-html:root .pocket-startvalue summary::before,html:root .pocket-projection-notes summary::before{content:'+';font-size:18px}
-
-html:root .pocket-startvalue[open] summary::before,html:root .pocket-projection-notes[open] summary::before{content:'−'}
-
-html:root .pocket-combined{margin-top:22px}
-
-html:root .pocket-combined .secondary{margin-top:16px}
-
-html:root .pocket-projection-notes{margin-top:22px;font-size:12px;color:var(--muted)}
-
-html:root .pocket-projection-notes summary{color:var(--ink)}
-
-html:root .pocket-projection-notes .textbtn{display:block;margin-top:12px}
-
-html:root .forecastgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-
-html:root .forecast-caption .eyebrow{letter-spacing:.8px}
-
-@media(max-width:430px){html:root .pocket-horizon-control{padding:14px 12px}
-html:root .pocket-horizon-header{font-size:11px;gap:9px}
-html:root .pocket-horizon-header output{font-size:15px}
-}
-
 
 
 /* Contrast adjustments apply exclusively to the light lavender appearance. */
@@ -617,8 +548,7 @@ html:root[data-theme="light"] .pocket-goal>small,
 html:root[data-theme="light"] .pocket-goal-caption,
 html:root[data-theme="light"] .pocket-savingrate small,
 html:root[data-theme="light"] .pocket-distribute small,
-html:root[data-theme="light"] .pocket-allocation-note,
-html:root[data-theme="light"] .pocket-horizon-scale{
+html:root[data-theme="light"] .pocket-allocation-note{
   font-size:12px;
   line-height:1.65;
   color:var(--pocket-muted);
@@ -641,7 +571,6 @@ html:root[data-theme="light"] .pocket-income,
 html:root[data-theme="light"] .pocket-budget>strong,
 html:root[data-theme="light"] .pocket-goal>strong,
 html:root[data-theme="light"] .big,
-html:root[data-theme="light"] .forecasttile .value,
 html:root[data-theme="light"] .money{
   color:var(--pocket-ink);
 }
@@ -651,7 +580,6 @@ html:root[data-theme="light"] .pocket-link,
 html:root[data-theme="light"] .textbtn,
 html:root[data-theme="light"] .editbtn,
 html:root[data-theme="light"] .iconbtn,
-html:root[data-theme="light"] .pocket-startvalue summary,
 html:root[data-theme="light"] .pocket-allocation summary{
   color:var(--pocket-accentink);
   font-weight:650;
@@ -723,40 +651,6 @@ html:root[data-theme="light"] .negative{
   color:#96352f;
 }
 
-html:root[data-theme="light"] .pocket-horizon-header label{
-  color:#292333;
-  font-size:13px;
-}
-
-html:root[data-theme="light"] .pocket-horizon-header output{
-  color:#422957;
-  font-size:15px;
-}
-
-html:root[data-theme="light"] .forecast-caption .eyebrow,
-html:root[data-theme="light"] .forecast-rate,
-html:root[data-theme="light"] .chartlegend,
-html:root[data-theme="light"] .forecasttile small{
-  color:#51475e;
-  font-size:12px;
-}
-
-html:root[data-theme="light"] .fp-projection-chart text{
-  fill:#51475e!important;
-  font-size:12px!important;
-}
-
-html:root[data-theme="light"] .fp-projection-chart polyline:nth-of-type(1){stroke:var(--lavendel-series-low)}
-
-html:root[data-theme="light"] .fp-projection-chart polyline:nth-of-type(2){stroke:var(--lavendel-series-main)}
-
-html:root[data-theme="light"] .fp-projection-chart polyline:nth-of-type(3){stroke:var(--lavendel-series-high)}
-
-html:root[data-theme="light"] .chartlegend>span:nth-child(1) .dot{background:var(--lavendel-series-low)!important}
-
-html:root[data-theme="light"] .chartlegend>span:nth-child(2) .dot{background:var(--lavendel-series-main)!important}
-
-html:root[data-theme="light"] .chartlegend>span:nth-child(3) .dot{background:var(--lavendel-series-high)!important}
 
 html:root[data-theme="light"] .pocket-footer{
   color:#51475e;
@@ -782,12 +676,8 @@ html:root[data-theme="light"] .segmented small{
 
   html:root[data-theme="light"] .pocket-tools{margin-left:auto}
 
-  html:root[data-theme="light"] .pocket-horizon-header{flex-wrap:wrap}
-
-  html:root[data-theme="light"] .pocket-horizon-header label{flex:1;min-width:130px}
 
 }
-
 
 
 /* Explicit heading colours keep outer preview styles from washing them out. */
@@ -885,19 +775,6 @@ html:root[data-page="distribute"] .stepnum{
   color:var(--pocket-green);
 }
 
-html:root[data-page="forecast"] .pocket-horizon-panel:has([data-pocket-horizon="etf"])>.sectionhead,
-html:root[data-page="forecast"] .pocket-horizon-panel:has([data-pocket-horizon="etf"])>.pocket-horizon-control{
-  background:var(--pocket-section-peach);
-}
-
-html:root[data-page="forecast"] .pocket-horizon-panel:has([data-pocket-horizon="retirement"])>.sectionhead,
-html:root[data-page="forecast"] .pocket-horizon-panel:has([data-pocket-horizon="retirement"])>.pocket-horizon-control{
-  background:var(--pocket-section-lavender);
-}
-
-html:root[data-page="forecast"] .pocket-horizon-control{
-  border-color:transparent;
-}
 
 @media(max-width:430px){
   html:root:not([data-page="overview"]) .pocket-intro{padding:18px 17px}
@@ -905,7 +782,6 @@ html:root[data-page="forecast"] .pocket-horizon-control{
   html:root:not([data-page="overview"]) #content .sectionhead{padding:13px 12px;margin:0 0 18px}
 
 }
-
 
 
 html:root .fp-original-icon{
@@ -954,7 +830,6 @@ html:root .pocket-goal-label>.fp-original-icon{
   margin-left:0;
   color:inherit;
 }
-
 
 
 /* The approved design stays unchanged outside this one light-mode control. */
@@ -1022,14 +897,6 @@ html:root[data-theme="light"] #splitrange::-moz-range-thumb{
 }
 
 
-
-html:root[data-page="forecast"] .pocket-horizon-panel:has([data-pocket-horizon="etf"])>.pocket-horizon-control,
-html:root[data-page="forecast"] .pocket-horizon-panel:has([data-pocket-horizon="retirement"])>.pocket-horizon-control{
-  background:var(--pocket-section-lavender);
-}
-
-
-
 /* Live-app notices, protection and forms retain their original behavior. */
 body{background:var(--pocket-bg);color:var(--pocket-ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 
@@ -1083,7 +950,6 @@ html:root .pair,html:root .total,html:root .row,html:root .sectionhead{min-width
 
 html:root .pair b,html:root .total span{overflow-wrap:anywhere}
 
-html:root .chart text{fill:var(--pocket-muted)}
 
 html:root .toast{max-width:calc(100vw - 36px);width:max-content;line-height:1.5;bottom:24px}
 

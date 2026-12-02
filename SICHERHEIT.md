@@ -1,14 +1,12 @@
-# App-Schutz in Version 4.2.1
+# App-Schutz in Version 4.3
 
-Version 4.2.1 entfernt die kleinen Budgetausgleichshinweise innerhalb der Karten. Der gemeinsame Meldungsblock unter den vier Budgets bleibt erhalten. Diese Darstellungsänderung verändert keine Speicher- oder Schutzfunktion.
-
-Version 4.2 ergänzt die Budgetmeldungen und reduziert die normale Fußzeile auf „Credits an 🐭“. Der App-Schutz und seine Speicher- und Verschlüsselungswege entsprechen Version 4.0. Die fixierte Navigation und die dunklere Monatsbudget-Schaltfläche aus Version 4.1 bleiben erhalten.
+Version 4.3 vereinfacht den Altersvorsorgebereich und entfernt die Prognoseseite. Speicherkennungen, Tresor- und Sicherungsformat sowie App-Schutz bleiben erhalten. Zuvor gespeicherte Einstellungen bleiben auch dann im Plan und in Sicherungen, wenn sie in der neuen Oberfläche nicht mehr angezeigt werden.
 
 Der Schutz ist freiwillig und gilt für den lokalen Plan dieses Browsers. Er benötigt keinen eigenen Server und kein Benutzerkonto. Die PIN besteht immer aus **genau sechs Ziffern**, einschließlich möglicher führender Nullen. Die Schutzfunktion startet ausgeschaltet, damit ein Update niemanden aus einem bestehenden Plan aussperrt.
 
 ## Übernahme aus Version 3.5
 
-Version 4.0 übernimmt die vorhandene Schutzimplementierung. Der neue sichtbare Name Finanzplaner ändert weder die technischen Speicherschlüssel noch das Tresor- und Sicherungsformat. Die neue Oberfläche wird wie die bisherigen Budgetskripte erst nach erfolgreicher Freigabe geladen. Die getrennten ETF- und Vorsorge-Laufzeiten sind normale Planungsfelder und verwenden denselben verschlüsselten Speicher- und Sicherungsweg.
+Version 4.0 übernimmt die vorhandene Schutzimplementierung. Der neue sichtbare Name Finanzplaner ändert weder die technischen Speicherschlüssel noch das Tresor- und Sicherungsformat. Die neue Oberfläche wird wie die bisherigen Budgetskripte erst nach erfolgreicher Freigabe geladen.
 
 Domain und Website-Pfad müssen für die direkte Übernahme des bisherigen Browser-Speichers gleich bleiben. Manifest-ID und Service-Worker-Bereich bleiben erhalten. Ein Umzug auf eine andere Domain erfordert Export/Import und eine neue Passkey-Verknüpfung.
 

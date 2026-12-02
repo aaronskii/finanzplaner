@@ -1,5 +1,12 @@
 # Änderungen
 
+## 4.3.0
+
+- Prognoseseite „Zukunft“ mit Renditeszenarien, Laufzeitreglern und Auszahlungsmodell entfernt.
+- Unter „Mein Plan → Altersvorsorge“ nur Eigenbeitrag pro Monat und bei Bedarf Kinderzahl und letztes Förderjahr je Kind einstellen. Grund- und Kinderzulage werden für ein volles Beitragsjahr berechnet und sofort angezeigt.
+- Die Zuordnung der Vorsorge-Sparrate ist unter „Konten“ erreichbar. Die automatische Fortschreibung bleibt für ETF und Notgroschen verfügbar; der bisherige Vorsorge-Stand und die Buchungshistorie bleiben in bestehenden Plänen erhalten.
+- Versionsanzeige und Offline-Cache aktualisiert. Sparraten, Budgetrechnung, Sicherungsformat und App-Schutz bleiben erhalten.
+
 ## 4.2.1
 
 - Kleine Ausgleichshinweise innerhalb der Essentials- und Wealth-Budgetkarten entfernt; die Karten bleiben kompakt.

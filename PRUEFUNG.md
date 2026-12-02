@@ -1,8 +1,17 @@
-# Prüfprotokoll – Finanzplaner 4.2.1
+# Prüfprotokoll – Finanzplaner 4.3
 
-Stand: 20.10.2026. Version 4.2.1 basiert auf Version 4.2. Die kleinen Ausgleichshinweise innerhalb der Essentials- und Wealth-Karten entfallen; der gemeinsame Meldungsblock unter den vier Budgetblöcken bleibt erhalten. Berechnungen, Speicherung und App-Schutz sind unverändert. Die fixierte untere Navigation sowie der dunklere Monatsbudget-Bearbeiten-Knopf bleiben erhalten.
+Stand: 02.12.2026. Version 4.3 basiert auf 4.2.1, entfernt die Prognoseseite und zeigt in der Altersvorsorge eine Schätzung für ein volles Beitragsjahr auf Basis der Monatsrate und der berücksichtigten Kinder. Die Prüfung umfasst die Darstellung, die Förderberechnung, die Übernahme älterer Pläne und den Offline-Update-Pfad.
 
-## Aktuelle Prüfung für Version 4.2.1
+## Automatisierte Prüfung für Version 4.3
+
+37 Prüfungen bestanden: 13 Integrationsprüfungen, 9 gezielte Prüfungen für Altersvorsorge und Navigation sowie 15 Prüfungen für Budgetmeldungen, Fußzeile und Speicherfehler. Sie prüfen die tatsächlichen App-Skripte mit WebCrypto und simulierten Browser-Schnittstellen.
+
+- Alle vier Seiten sind erreichbar. Prognose, Laufzeitregler und der frühere Hinweis zum Beitragsbeginn sind aus der Oberfläche entfernt.
+- Die jährliche Grund- und Kinderzulage reagiert auf die Eingaben, berücksichtigt die Förderjahre der Kinder und ändert den Plan erst beim Speichern.
+- Rate, Konto, frühere Depotwerte und Einstellungen werden aus bestehenden Sicherungen übernommen. Nur der Eigenbeitrag zählt zum Wealth-Budget. Die automatische Fortschreibung für ETF und Notgroschen bleibt aktivierbar.
+- Verschlüsselte Speicherung, Sperre und Installation des neuen Offline-Pakets wurden erneut geprüft. Es gab keinen Test im echten Browser oder auf einem iPhone.
+
+## Dokumentierter Prüfumfang der Basisversion 4.2.1
 
 Die 15 Integrationsprüfungen und die 15 Prüfungen für Budgetmeldungen, Deckungsgrenzen, Credits und Speicherfehler wurden mit den tatsächlichen Dateien der Version 4.2.1 erneut ausgeführt und bestanden.
 

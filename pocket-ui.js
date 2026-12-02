@@ -10,12 +10,11 @@ icon=function(k,size=20){
  return '<span class="fp-original-icon" data-icon-name="'+name+'" aria-hidden="true" style="width:'+size+'px;height:'+size+'px;--fp-icon-asset:url('+asset.light+')"><img class="fp-icon-image fp-icon-light" src="'+asset.light+'" alt="" width="'+size+'" height="'+size+'"><img class="fp-icon-image fp-icon-dark" src="'+asset.dark+'" alt="" width="'+size+'" height="'+size+'"><span class="fp-icon-mask"></span></span>';
 };
 /* Pocket: a friendly monthly wallet on top of the original financial engine. */
-tabs.splice(0,tabs.length,['overview','wallet','Heute'],['plan','sliders','Mein Plan'],['distribute','transfer','Konten'],['reserve','shield','Polster'],['forecast','trend','Zukunft']);
+tabs.splice(0,tabs.length,['overview','wallet','Heute'],['plan','sliders','Mein Plan'],['distribute','transfer','Konten'],['reserve','shield','Polster']);
 pages.overview=['KLEINER PLAN. GROSSE FREIHEIT.','Geld sortiert. Kopf frei.','Dein Monat auf einen Blick. Und alles hat seinen Platz.'];
 pages.plan=['DEIN GELD, DEINE REGELN.','So sieht dein Plan aus.','Einnahmen, Ausgaben und Sparraten – passend zu deinem Leben.'];
 pages.distribute=['EINMAL ORDNEN. DURCHATMEN.','Jeder Euro am richtigen Ort.','Deine Konten und die passende Aufteilung für diesen Monat.'];
 pages.reserve=['FÜR EIN GUTES GEFÜHL.','Ein Polster für alle Fälle.','Schritt für Schritt mehr Sicherheit aufbauen.'];
-pages.forecast=['HEUTE EIN KLEINER ANFANG.','Was morgen wachsen kann.','Spiele mit der Zeit und entdecke mögliche Entwicklungen.'];
 C.e='#9674bd';C.s='#70a186';C.r='#c3a047';C.g='#cf8776';
 document.getElementById('security-button').innerHTML=icon('shield',18);
 const pocketDefinitions=[['e','Essentials','Für deinen Alltag','home'],['s','Safety','Für alle Fälle','shield'],['r','Lifestyle','Für die schönen Dinge','gift'],['g','Wealth','Für dein Morgen','trend']];
@@ -55,7 +54,7 @@ overview=function(x){
  const actualDenom=allocation.denom,targetDenom=x.income||1;
  const budgetNote=x.free<-.005?'Dein Plan braucht einen kleinen Ausgleich.':'Dein Plan lässt dir noch Spielraum.';
  const details='<details id="pocket-allocation" class="pocket-allocation"><summary><span>'+icon('sliders',18)+'<span>So verteilt sich dein Einkommen</span></span><span class="pocket-details-plus" aria-hidden="true">+</span></summary><div class="pocket-allocation-body"><div><h3>Dein Ziel</h3>'+pocketSplit(targetParts,targetDenom)+'<div class="pocket-allocation-list">'+targetParts.map(p=>'<div><span><i style="background:'+p.color+'"></i>'+p.name+'</span><b>'+number(p.amount/targetDenom*100)+' %</b></div>').join('')+'</div></div><div><h3>Deine aktuelle Planung</h3>'+pocketSplit(allocation.parts,actualDenom)+'<div class="pocket-allocation-list">'+allocation.parts.map(p=>'<div><span><i style="background:'+p.color+'"></i>'+p.name+'</span><b>'+number(p.amount/actualDenom*100)+' %</b></div>').join('')+'</div></div><p class="pocket-allocation-note">Lifestyle ist vollständig reserviert. Safety zählt als vorgesehener Sparbeitrag. Die aktuelle Planung zeigt keine Kontobuchungen.'+(allocation.used>x.income?' Die Anteile beziehen sich auf den gesamten verplanten Betrag.':' Die Anteile beziehen sich auf dein Einkommen.')+'</p></div></details>';
- return '<section class="pocket-wallet"><div class="pocket-wallet-top"><span>'+icon('wallet',19)+' Dein Monatsbudget</span><button class="pocket-small-button" data-tab="plan" data-plan-section="alltag" aria-label="Einkommen bearbeiten">Bearbeiten '+icon('edit',14)+'</button></div><div class="pocket-income">'+euro(x.income)+'</div><p class="pocket-wallet-description">Das kommt jeden Monat bei dir an.</p><div class="pocket-plan-stripe">'+targetParts.map(p=>'<span style="flex:'+Math.max(.001,p.amount)+';background:'+p.color+'"></span>').join('')+'</div><div class="pocket-free '+(x.free<-.005?'pocket-negative':'')+'"><span>'+icon(x.free<0?'wallet':'bolt',18)+'<b>'+euro(Math.abs(x.free))+'</b> '+(x.free<-.005?'insgesamt überplant':'noch unverplant')+'</span>'+(x.free>.005?'<small>JUHUU 🐭</small>':'')+'</div><p class="pocket-wallet-note">Aus Essentials + Wealth. Lifestyle und Safety sind separat reserviert.</p></section><section class="pocket-budget-section"><div class="pocket-section-title"><div><h2>Vier Töpfe. Alles drin.</h2><p>'+budgetNote+'</p></div><button class="pocket-link" data-tab="plan" data-plan-section="alltag">Anpassen ↗</button></div><div class="pocket-budget-grid">'+pocketDefinitions.map(([k,n,s,ic])=>pocketBudget(k,n,s,ic,x)).join('')+'</div>'+pocketBudgetNotice(x)+details+'</section>'+(x.remain.r<-.005?'<div class="alert">Lifestyle ist um '+euro(-x.remain.r)+' überplant.</div>':'')+'<section class="pocket-goals"><div class="pocket-section-title"><div><h2>Schon etwas vor?</h2><p>Deine drei Bausteine für morgen.</p></div><button class="pocket-link" data-tab="forecast">Zukunft ansehen ↗</button></div><div class="pocket-goal-grid"><button class="pocket-goal pocket-goal-reserve" data-tab="reserve"><span class="pocket-goal-label">'+icon('shield',18)+' Notgroschen <span aria-hidden="true">↗</span></span><strong>'+euro(state.reserve)+'</strong><small>von '+euro(x.target)+' erreicht</small><span class="pocket-meter"><i style="width:'+reserveProgress+'%"></i></span><span class="pocket-goal-caption">'+Math.round(reserveProgress)+' % deines Sicherheitspolsters</span></button><button class="pocket-goal pocket-goal-etf" data-tab="plan" data-plan-section="etf"><span class="pocket-goal-label">'+icon('trend',18)+' ETF-Sparplan <span aria-hidden="true">↗</span></span><strong>'+euro(state.portfolio)+'</strong><small>aktueller Depotwert</small><span class="pocket-savingrate">'+euro(state.rate)+'<small> monatlich</small></span></button><button class="pocket-goal pocket-goal-retirement" data-tab="plan" data-plan-section="vorsorge"><span class="pocket-goal-label">'+icon('heart',18)+' Altersvorsorge <span aria-hidden="true">↗</span></span><strong>'+euro(state.retirement.value)+'</strong><small>aktueller Depotwert</small><span class="pocket-savingrate">'+euro(state.retirement.rate)+'<small> monatlich</small></span></button></div></section><button class="pocket-distribute" data-tab="distribute"><span class="pocket-distribute-icon">'+icon('transfer',23)+'</span><span><strong>Jetzt alles an seinen Platz.</strong><small>Deine Konten & monatlichen Überweisungsbeträge</small></span><span aria-hidden="true">↗</span></button>';
+ return '<section class="pocket-wallet"><div class="pocket-wallet-top"><span>'+icon('wallet',19)+' Dein Monatsbudget</span><button class="pocket-small-button" data-tab="plan" data-plan-section="alltag" aria-label="Einkommen bearbeiten">Bearbeiten '+icon('edit',14)+'</button></div><div class="pocket-income">'+euro(x.income)+'</div><p class="pocket-wallet-description">Das kommt jeden Monat bei dir an.</p><div class="pocket-plan-stripe">'+targetParts.map(p=>'<span style="flex:'+Math.max(.001,p.amount)+';background:'+p.color+'"></span>').join('')+'</div><div class="pocket-free '+(x.free<-.005?'pocket-negative':'')+'"><span>'+icon(x.free<0?'wallet':'bolt',18)+'<b>'+euro(Math.abs(x.free))+'</b> '+(x.free<-.005?'insgesamt überplant':'noch unverplant')+'</span>'+(x.free>.005?'<small>JUHUU 🐭</small>':'')+'</div><p class="pocket-wallet-note">Aus Essentials + Wealth. Lifestyle und Safety sind separat reserviert.</p></section><section class="pocket-budget-section"><div class="pocket-section-title"><div><h2>Vier Töpfe. Alles drin.</h2><p>'+budgetNote+'</p></div><button class="pocket-link" data-tab="plan" data-plan-section="alltag">Anpassen ↗</button></div><div class="pocket-budget-grid">'+pocketDefinitions.map(([k,n,s,ic])=>pocketBudget(k,n,s,ic,x)).join('')+'</div>'+pocketBudgetNotice(x)+details+'</section>'+(x.remain.r<-.005?'<div class="alert">Lifestyle ist um '+euro(-x.remain.r)+' überplant.</div>':'')+'<section class="pocket-goals"><div class="pocket-section-title"><div><h2>Schon etwas vor?</h2><p>Deine drei Bausteine für morgen.</p></div></div><div class="pocket-goal-grid"><button class="pocket-goal pocket-goal-reserve" data-tab="reserve"><span class="pocket-goal-label">'+icon('shield',18)+' Notgroschen <span aria-hidden="true">↗</span></span><strong>'+euro(state.reserve)+'</strong><small>von '+euro(x.target)+' erreicht</small><span class="pocket-meter"><i style="width:'+reserveProgress+'%"></i></span><span class="pocket-goal-caption">'+Math.round(reserveProgress)+' % deines Sicherheitspolsters</span></button><button class="pocket-goal pocket-goal-etf" data-tab="plan" data-plan-section="etf"><span class="pocket-goal-label">'+icon('trend',18)+' ETF-Sparplan <span aria-hidden="true">↗</span></span><strong>'+euro(state.portfolio)+'</strong><small>aktueller Depotwert</small><span class="pocket-savingrate">'+euro(state.rate)+'<small> monatlich</small></span></button><button class="pocket-goal pocket-goal-retirement" data-tab="plan" data-plan-section="vorsorge"><span class="pocket-goal-label">'+icon('heart',18)+' Altersvorsorge <span aria-hidden="true">↗</span></span><strong>'+euro(state.retirement.rate)+'</strong><small>eigener Monatsbeitrag</small><span class="pocket-savingrate">Förderung ansehen ↗</span></button></div></section><button class="pocket-distribute" data-tab="distribute"><span class="pocket-distribute-icon">'+icon('transfer',23)+'</span><span><strong>Jetzt alles an seinen Platz.</strong><small>Deine Konten & monatlichen Überweisungsbeträge</small></span><span aria-hidden="true">↗</span></button>';
 };
 
 let planSection='alltag';
@@ -68,91 +67,6 @@ plan=function(x){
   return switcher+'<div class="fp-plan-grid">'+contents+'</div>';
 };
 
-function pocketForecastColors(){return resolvedTheme()==='dark'?['#9984c4','#71519c','#3f7b77']:['#7d619f','#5d367c','#2d6a64'];}
-drawForecast=function(series,years){
-  const width=Math.max(265,(document.getElementById('content').clientWidth||720)-56);
-  const height=244,left=60,right=width-18,top=20,bottom=205;
-  const maximum=Math.max(1,...series.flat())*1.08;
-  const palette=pocketForecastColors();
-  const y=value=>bottom-value/maximum*(bottom-top),x=i=>left+i/(series[0].length-1)*(right-left);
-  const directColor='var(--pocket-muted)';
-  const gridColor='var(--pocket-line)';
-  let svg='<svg class="chart fp-projection-chart" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Mögliche Depotentwicklung bei 5, 7 und 10 Prozent jährlicher Rendite"><text x="'+left+'" y="12" style="fill:'+directColor+';font-size:11px">Depotwert in €</text>';
-  for(let i=0;i<=3;i++){const value=maximum*i/3,py=y(value);svg+='<line x1="'+left+'" x2="'+right+'" y1="'+py+'" y2="'+py+'" style="stroke:'+gridColor+';stroke-width:1"/><text x="'+(left-9)+'" y="'+(py+4)+'" text-anchor="end" style="fill:'+directColor+';font-size:11px">'+compact(value)+'</text>'}
-  if(true){
-    const area=series[1].map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(v).toFixed(2)).join(' ')+' L'+right+','+bottom+' L'+left+','+bottom+'Z';
-    svg+='<path d="'+area+'" fill="'+palette[1]+'" opacity="'+'.13'+'"/>';
-  }
-  series.forEach((values,index)=>{
-    const points=values.map((v,i)=>x(i).toFixed(2)+','+y(v).toFixed(2)).join(' ');
-    svg+='<polyline fill="none" points="'+points+'" stroke="'+palette[index]+'" stroke-width="'+(index===1?2.8:1.8)+'"'+(index===1?'':' stroke-dasharray="'+(index===0?'4 4':'7 4')+'"')+' stroke-linecap="round" stroke-linejoin="round"/>';
-  });
-  [0,Math.round(years/2),years].forEach((year,i)=>svg+='<text x="'+(left+year/years*(right-left))+'" y="229" text-anchor="'+(i===0?'start':i===2?'end':'middle')+'" style="fill:'+directColor+';font-size:11px">'+(year?year+' Jahre':'Heute')+'</text>');
-  return svg+'</svg>';
-};
-
-function pocketHorizon(track){
-  const value=track==='etf'?state.etfYears:state.retirementYears;
-  return Math.max(1,Math.min(50,Number(value||state.years||25)));
-}
-function pocketTrackData(track,years){
-  const rates=[.05,.07,.1];
-  if(track==='etf'){
-    const series=rates.map(rate=>Array.from({length:years*12+1},(_,m)=>projection(m/12,rate)));
-    return {series,capital:state.portfolio+state.rate*years*12,grants:[0,0,0]};
-  }
-  const retirement=rates.map(rate=>retirementSeries(years,rate));
-  return {series:retirement.map(row=>row.values),capital:state.retirement.value+retirement[1].totalPaid,grants:retirement.map(row=>row.totalGrant)};
-}
-function pocketProjectionResult(data,years,track){
-  const values=data.series.map(row=>row.at(-1));
-  const growth=values.map((value,index)=>value-data.capital-data.grants[index]);
-  const legend=[5,7,10].map((rate,index)=>'<span><i class="dot" style="background:'+pocketForecastColors()[index]+'"></i>'+rate+' %</span>').join('');
-  const alternatives=[0,2].map(index=>'<div class="forecasttile"><small>'+[5,7,10][index]+' % Rendite</small><p class="value">'+euro(values[index])+'</p><p class="tiny">Wertzuwachs ab heute<br><b class="positive">'+euro(growth[index])+'</b></p></div>').join('');
-  let extra='';
-  if(track==='retirement'){
-    const payout=retirementPayout(values[1]);
-    extra='<div class="status"><b>Modellhafte Brutto-Auszahlung: '+euro(payout.monthly)+' / Monat</b><br>Gleichmäßig von Alter '+state.retirement.payoutStart+' bis '+state.retirement.payoutEnd+', ohne weitere Rendite während der Auszahlung.</div><p class="info">Das Auszahlungsalter ist eine eigene Modellannahme. Die Laufzeit wird daraus nicht automatisch abgeleitet.</p>';
-  }
-  return '<div class="forecast-caption"><p class="eyebrow">Möglicher Depotwert nach '+years+' Jahren</p><p class="forecast-rate">7 % Rendite p. a.</p></div><div class="big">'+euro(values[1])+'</div><p class="subtitle">Wertzuwachs ab heute: <b class="positive">'+euro(growth[1])+'</b></p>'+drawForecast(data.series,years)+'<div class="chartlegend">'+legend+'</div><div class="forecastgrid">'+alternatives+'</div><div class="rule"></div><div class="pair"><span>Startwert + künftige Eigenbeiträge</span><b>'+euro(data.capital)+'</b></div>'+(data.grants[1]?'<div class="pair"><span>Modellierte künftige Zulagen</span><b>'+euro(data.grants[1])+'</b></div>':'')+extra;
-}
-function pocketHorizonControl(track){
-  const years=pocketHorizon(track),name=track==='etf'?'ETF-Depot':'Altersvorsorgedepot';
-  return '<div class="pocket-horizon-control"><div class="pocket-horizon-header"><label for="'+'finanzplaner'+'-'+track+'-years">Laufzeit · '+name+'</label><output id="'+'finanzplaner'+'-'+track+'-years-value" for="'+'finanzplaner'+'-'+track+'-years" data-horizon-value="'+track+'">'+years+' Jahre</output></div><input type="range" id="'+'finanzplaner'+'-'+track+'-years" data-pocket-horizon="'+track+'" aria-label="Laufzeit '+name+' in Jahren" min="1" max="50" step="1" value="'+years+'" style="--range-progress:'+((years-1)/49*100)+'%"><div class="pocket-horizon-scale" aria-hidden="true"><span>1 Jahr</span><span>50 Jahre</span></div></div>';
-}
-function pocketTrackPanel(track){
-  const etf=track==='etf',years=pocketHorizon(track);
-  const title=etf?'Dein ETF-Depot':'Dein Altersvorsorgedepot';
-  const field=etf?inputField('Aktueller ETF-Depotwert','portfoliovalue',state.portfolio,'data-number="portfolio" inputmode="decimal"'):inputField('Aktueller Vorsorge-Depotwert','ret-current-forecast',state.retirement.value,'data-v3number="ret-value" inputmode="decimal"');
-  const rate=etf?state.rate:state.retirement.rate;
-  return '<section class="card forecast-panel pocket-horizon-panel">'+cardHead(title,'5 %, 7 % und 10 % effektive Jahresrendite')+pocketHorizonControl(track)+'<div class="pair"><span>'+(etf?'Monatliche Sparrate':'Monatlicher Eigenbeitrag')+'</span><b>'+euro(rate)+'</b></div><details id="pocket-startvalue-'+track+'" class="pocket-startvalue"><summary>Startwert anpassen</summary>'+field+'</details><div data-pocket-result="'+track+'" aria-live="polite">'+pocketProjectionResult(pocketTrackData(track,years),years,track)+'</div></section>';
-}
-function pocketCombinedProjection(){
-  const etfYears=pocketHorizon('etf'),retirementYears=pocketHorizon('retirement');
-  if(etfYears!==retirementYears){
-    const years=Math.max(etfYears,retirementYears);
-    return '<section class="card pocket-combined"><h2>Beide Depots zusammen</h2><p class="info">Für eine gemeinsame Prognose müssen beide Laufzeiten gleich sein.</p><p class="tiny">ETF: '+etfYears+' Jahre · Altersvorsorge: '+retirementYears+' Jahre</p><button type="button" class="secondary" data-pocket-align="'+years+'">Beide auf '+years+' Jahre setzen</button></section>';
-  }
-  const etf=pocketTrackData('etf',etfYears),retirement=pocketTrackData('retirement',retirementYears);
-  const data={series:etf.series.map((row,i)=>row.map((value,m)=>value+retirement.series[i][m])),capital:etf.capital+retirement.capital,grants:retirement.grants};
-  return '<section class="card pocket-combined forecast-panel">'+cardHead('Beide Depots zusammen','Gemeinsamer Blick auf '+etfYears+' Jahre')+pocketProjectionResult(data,etfYears,'combined')+'</section>';
-}
-forecast=function(){
-  return '<div class="pocket-projection-grid">'+pocketTrackPanel('etf')+pocketTrackPanel('retirement')+'</div><div data-pocket-combined>'+pocketCombinedProjection()+'</div><details id="pocket-projection-notes" class="pocket-projection-notes"><summary>So wird gerechnet</summary><p class="info">Konstante Sparraten, monatliche Verzinsung und Eigenbeiträge am Monatsende. Vorsorgebeiträge starten frühestens im eingestellten Startmonat ab 2027. Modellierte Zulagen werden im Dezember berücksichtigt. Ohne Steuern, zusätzliche Produktkosten und Inflation. Die Renditeszenarien sind keine garantierte Entwicklung.</p><p class="info">ETF-Depot und Altersvorsorgedepot lassen sich unabhängig planen. Gemeinsame Endwerte werden nur für denselben Zeitpunkt addiert.</p><p class="info">Zulagen werden anhand der zukünftigen Modellbeiträge eines Kalenderjahres berechnet und modellhaft im Dezember gutgeschrieben; tatsächliche Gutschriften können später erfolgen. Keine rückwirkende Förderung für frühere Beiträge. Die Auszahlungen aus geförderten Beiträgen sind grundsätzlich nachgelagert zu versteuern.</p><p class="info">Die automatische Fortschreibung der aktuellen Werte addiert ausschließlich deine Eigenbeiträge – keine angenommenen Gewinne oder staatlichen Zulagen. Tatsächliche Depotwerte kannst du jederzeit korrigieren.</p><p class="info">Rechtsstand des übernommenen Fördermodells: 18.10.2026 · <a href="https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072" target="_blank" rel="noopener">Bundesregierung</a> · <a href="https://www.recht.bund.de/bgbl/1/2026/156/VO.html" target="_blank" rel="noopener">BGBl. I 2026 Nr. 156</a></p><button type="button" class="textbtn" data-tab="plan" data-plan-section="etf">Sparraten einstellen ↗</button><button type="button" class="textbtn" data-tab="plan" data-plan-section="vorsorge">Vorsorgebedingungen einstellen ↗</button></details>';
-};
-
-
-function pocketUpdateHorizon(track,value){
- if(!state||window.Vault?.locked||!['etf','retirement'].includes(track))return;
- const years=Math.max(1,Math.min(50,Math.round(Number(value)||1)));
- state[track==='etf'?'etfYears':'retirementYears']=years;
- const control=document.querySelector('[data-pocket-horizon="'+track+'"]');
- if(control)control.style.setProperty('--range-progress',((years-1)/49*100)+'%');
- const label=document.querySelector('[data-horizon-value="'+track+'"]');if(label)label.textContent=years+' Jahre';
- const result=document.querySelector('[data-pocket-result="'+track+'"]');
- if(result)result.innerHTML=pocketProjectionResult(pocketTrackData(track,years),years,track);
- const combined=document.querySelector('[data-pocket-combined]');if(combined)combined.innerHTML=pocketCombinedProjection();
-}
 // Set subnavigation before the original tab handler renders its destination.
 document.addEventListener('click',function(event){
  const button=event.target.closest('button');if(!button||!state||window.Vault?.locked)return;
@@ -160,25 +74,13 @@ document.addEventListener('click',function(event){
   planSection=button.dataset.planSection;
   if(!button.dataset.tab)render();
  }
- if(button.dataset.pocketAlign){
-  const years=Number(button.dataset.pocketAlign);
-  if(Number.isInteger(years)&&years>=1&&years<=50){state.etfYears=state.retirementYears=years;save();}
- }
  const menu=document.querySelector('.pocket-more');
  if(menu&&menu.contains(button))menu.open=false;
 },true);
-document.addEventListener('input',function(event){
- const track=event.target.dataset?.pocketHorizon;
- if(track){pocketUpdateHorizon(track,event.target.value);persistState();}
-});
-document.addEventListener('change',function(event){
- const track=event.target.dataset?.pocketHorizon;
- if(track){pocketUpdateHorizon(track,event.target.value);persistState();storageLabels();}
-});
-pages.forecast=['HEUTE EIN KLEINER ANFANG.','Zwei Depots. Dein Tempo.','Plane die Laufzeiten für ETF und Altersvorsorge unabhängig voneinander.'];
 const pocketCoreRender=render;
 render=function(){
  if(!state||window.Vault?.locked)return;
+ if(!Object.hasOwn(pages,tab))tab='overview';
  document.documentElement.dataset.page=tab;
  pocketCoreRender();
  document.getElementById('security-button').innerHTML=icon('shield',18);

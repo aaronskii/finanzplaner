@@ -1,4 +1,4 @@
-# Finanzplaner – Version 4.2.1
+# Finanzplaner – Version 4.3
 
 **Einkommen planen, Budgets verstehen und Vermögen aufbauen.**
 
@@ -6,30 +6,18 @@ Kostenlose Web-App ohne Bankanbindung, Kontobuchungen oder automatische Überwei
 
 **[App öffnen →](https://aaronskii.github.io/vermoegensaufbau/)**
 
-## Neu in Version 4.2.1
+## Neu in Version 4.3
 
-- Die kleinen Ausgleichshinweise innerhalb der Essentials- und Wealth-Karten entfallen. Die vier Budgetkarten behalten ihre kompakte Höhe.
-- Der gemeinsame Meldungsblock unter den vier Budgets bleibt mit Betrag, Richtung und Deckungsprüfung erhalten.
+- Das Menüband enthält **Heute**, **Mein Plan**, **Konten** und **Polster**. Die Prognoseseite „Zukunft“ entfällt.
+- Unter **Mein Plan → Altersvorsorge** stehen die monatliche Sparrate und die Kinderzulage im Mittelpunkt. Die App rechnet die Grund- und Kinderzulage für ein volles Beitragsjahr direkt aus den Eingaben.
+- Unter **Konten** lässt sich das Konto für die Vorsorge-Sparrate auswählen. Bestehende Kontozuordnungen werden übernommen.
+- Die automatische Fortschreibung des Vorsorge-Depotwerts endet mit diesem Update. Bisherige Werte und Buchungsdaten bleiben im Plan; ETF und Notgroschen lassen sich weiterhin fortschreiben.
 
-## Seit Version 4.2
+## Überblick
 
-- Die Übersicht zeigt den Betrag und die Richtung des automatischen Ausgleichs im gemeinsamen Meldungsblock unter den vier Budgets. Wenn Essentials Mittel aus Wealth benötigt, erscheint eine Warnung.
-- Ein höheres Wealth-Budget erhält nur dann eine positive Meldung, wenn der gesamte Betrag durch noch unverplante Essentials-Mittel gedeckt ist. Sonst zeigt die Übersicht den fehlenden Betrag.
-- Die normale Fußzeile zeigt **Credits an 🐭**. Die bisherigen Speicher- und Bankverbindungs-Hinweistexte entfallen. Ausstehende bzw. fehlgeschlagene Speicherung bleibt weiterhin sichtbar.
-
-## Seit Version 4.1
-
-- Das Menüband mit **Heute**, **Mein Plan**, **Konten**, **Polster** und **Zukunft** bleibt mit derselben Gestaltung am unteren Bildschirmrand erreichbar. Der Seiteninhalt erhält den nötigen Abstand zur Navigation, einschließlich des geschützten unteren Bereichs auf dem iPhone.
-- Der **Bearbeiten**-Knopf beim Monatsbudget hat im Dunkelmodus einen dunkleren, zur Oberfläche passenden Hintergrund. Der Hellmodus bleibt unverändert.
-
-## Pocket-Design seit Version 4.0
-
-- Neues **Pocket-Design in Lavendel** mit heller und dunkler Darstellung, gut lesbaren Überschriften und einheitlichen Liniensymbolen. Das ursprüngliche Logo bleibt erhalten.
-- Fünf Bereiche: **Heute**, **Mein Plan**, **Konten**, **Polster** und **Zukunft**. Unter „Mein Plan“ trennen **Alltag**, **ETF & Anlagen** und **Altersvorsorge** die Eingaben.
-- Unter **Zukunft** besitzen ETF-Depot und Altersvorsorgedepot jeweils einen eigenen Laufzeitregler von **1 bis 50 Jahren**. Beide verwenden denselben Hintergrund und werden unabhängig gespeichert.
-- Die gemeinsame Prognose erscheint nur bei gleicher Laufzeit. Bei unterschiedlichen Laufzeiten lassen sich beide bewusst auf die längere der beiden Laufzeiten setzen. Endwerte verschiedener Zeitpunkte werden nicht addiert.
-- Sicherungsexport und -import sind im **•••-Menü** erreichbar. App-Schutz, automatische Fortschreibung, Konten und alle bisherigen Eingaben bleiben verfügbar.
-- Beim Update am bisherigen Website-Ort bleiben lokale Pläne, PIN, Passkey-Verknüpfung und Designwahl erhalten. Beide neuen Laufzeiten übernehmen zunächst die bisherige gemeinsame Laufzeit. Speicher- und Verschlüsselungsformate werden weiterverwendet.
+- Das **Pocket-Design in Lavendel** behält sein festes Menüband am unteren Bildschirmrand. Unter **Mein Plan** trennen **Alltag**, **ETF & Anlagen** und **Altersvorsorge** die Eingaben.
+- Der gemeinsame Meldungsblock zum Ausgleich zwischen Essentials und Wealth steht unter den vier Budgetkarten. Die normale Fußzeile zeigt **Credits an 🐭**. Speicherfehler bleiben sichtbar.
+- Sicherungsexport und -import sind im **•••-Menü** erreichbar. Beim Update an derselben Website-Adresse bleiben lokale Pläne, PIN, Passkey-Verknüpfung und Designwahl erhalten.
 
 Frühere Versionsänderungen stehen in [CHANGELOG.md](CHANGELOG.md).
 
@@ -40,7 +28,7 @@ Frühere Versionsänderungen stehen in [CHANGELOG.md](CHANGELOG.md).
 3. Unter **Mein Plan → Alltag** Einnahmen und Ausgaben eintragen; unter **ETF & Anlagen** sowie **Altersvorsorge** die Sparraten ergänzen.
 4. Unter **Konten** Budgetkonten und gegebenenfalls einzelne abweichende Konten wählen.
 5. Unter **Polster** Notgroschenstand und Sicherheitsstufe einstellen.
-6. ETF- und Vorsorgewerte sowie gegebenenfalls die Förderbedingungen ergänzen.
+6. Den ETF-Depotwert ergänzen. Falls Kinderzulagen vorgesehen sind, Anzahl und letztes Förderjahr je Kind in der Altersvorsorge eintragen.
 7. Automatische Fortschreibung nur bewusst aktivieren; regelmäßig exportieren.
 
 ## Darstellung
@@ -95,7 +83,7 @@ Standardkonten: Girokonto, Fixkostenkonto, Spaßkonto, Gemeinschaftskonto sowie 
 
 Beim Entfernen eines Kontos wählst du ein Ersatzkonto, das alle Budget-, Ausgaben- und Sparratenzuordnungen übernimmt. Die Beträge werden nicht gelöscht.
 
-Einträge mit **„Budgetkonto“** folgen dem Standardkonto ihres Budgets; auch freie Budgetreste werden dort bereitgestellt. Einzelne Einträge sowie ETF- und Vorsorge-Sparrate können abweichen. Die Zahlen sind monatliche Einkommenszuweisungen. Vorhandene Guthaben und ausgeführte Überweisungen werden nicht verrechnet.
+Einträge mit **„Budgetkonto“** folgen dem Standardkonto ihres Budgets; auch freie Budgetreste werden dort bereitgestellt. Einzelne Einträge sowie ETF- und Vorsorge-Sparrate können abweichen. Die Kontozuordnung der Altersvorsorge findest du direkt unter **Konten**. Die Zahlen sind monatliche Einkommenszuweisungen. Vorhandene Guthaben und ausgeführte Überweisungen werden nicht verrechnet.
 
 ## Notgroschen
 
@@ -123,60 +111,32 @@ Die Empfehlung ändert keinen Broker-Sparplan oder deine Zielgewichte. Keine Ber
 
 ## Altersvorsorgedepot
 
-Eigener Wealth-Baustein mit Depotwert, monatlichem Eigenbeitrag und Konto. Eigenbeiträge zählen einmal zum Wealth-Budget, Zulagen nicht als zusätzliches Gehalt.
+Unter **Mein Plan → Altersvorsorge** den monatlichen Eigenbeitrag eintragen und bei Bedarf die Zahl der Kinder sowie das letzte Förderjahr je Kind angeben. Die App zeigt **Grundzulage**, **Kinderzulage** und **Zulagen gesamt** für ein volles Beitragsjahr schon beim Eingeben. Nur der gespeicherte Eigenbeitrag zählt zum Wealth-Budget; Zulagen erhöhen das eingeplante Einkommen nicht.
 
-Ein eindeutig benannter bisheriger Vorsorgedepot-Eintrag wird bei der Übernahme alter Pläne in den neuen Bereich verschoben. Bei mehreren möglichen Treffern bleiben die alten Einträge erhalten. **„Wealth-Eintrag übernehmen“** erlaubt die manuelle Zuordnung; der Monatsanteil wird zur Vorsorge-Sparrate addiert und aus weiteren Anlagen entfernt.
+### So rechnet die App
 
-### Fördermodell ab 2027
+Die Anzeige nutzt das bisherige Fördermodell und setzt unmittelbare Förderberechtigung voraus. Sie ist eine Schätzung, keine Zusage und keine Prüfung des Anspruchs. Die App rechnet für das angezeigte Beitragsjahr mit zwölf gleich hohen Monatsbeiträgen.
 
-Recherchestand: **18.10.2026**. Beiträge beginnen im Modell frühestens im eingestellten Startmonat ab 2027. **Unmittelbare Förderberechtigung** und einen zertifizierten Vertrag selbst prüfen und die entsprechende Option nur dann aktivieren. Mittelbare Berechtigung über Ehepartner und steuerliche Günstigerprüfung werden nicht berechnet.
+- Für Eigenbeiträge unter **120 € im Jahr** zeigt das Modell keine Zulagen an.
+- Die Grundzulage im Modell beträgt **50 % der ersten 360 €**, danach **25 %** für den Beitragsanteil bis **1.800 €**, zusammen höchstens **540 € im Jahr**.
+- Die Kinderzulage entspricht je berücksichtigtem Kind dem Eigenbeitrag, begrenzt auf **300 € im Jahr**. Berücksichtigt werden Kinder, deren letztes Förderjahr im angezeigten Jahr oder später liegt. Nur Kinder mit der dir zugeordneten Kinderzulage eintragen.
+- Die Eingabe erlaubt Monatsraten bis **570 €**. Einmalbonus und steuerliche Effekte fließen nicht in die Anzeige ein.
 
-- Mindestens **120 € Eigenbeitrag je Kalenderjahr** für Zulagen.
-- Grundzulage: **50 % der ersten 360 €**, danach **25 % bis 1.800 € Eigenbeitrag**, höchstens **540 € jährlich**.
-- Kinderzulage je berechtigtem, dir zugeordnetem Kind: Eigenbeitrag bis höchstens **300 € pro Jahr und Kind**. Volle Kinderzulage ab 300 € Eigenbeitrag.
-- Einmalig **200 € Einsteigerbonus**, wenn zu Beginn des maßgeblichen Beitragsjahres das 25. Lebensjahr noch nicht vollendet ist. Optionales Geburtsdatum für die Altersprüfung eintragen. Bereits erhaltenen oder im Wert enthaltenen Bonus markieren.
-- Höchstens **6.840 € Eigenbeitrag jährlich**, entsprechend 570 € bei konstanten Monatsraten.
+Neue Kinder werden zunächst für das angezeigte Beitragsjahr berücksichtigt. Das Förderende pro Kind kann angepasst werden.
 
-Anzahl der Kinder und **letztes Förderjahr je Kind** festlegen. Kindergeldanspruch und Zuordnung werden nicht automatisch geprüft. Neue Kinder stehen zunächst nur für das laufende Jahr; das Ende auf deine passende Annahme ändern. Die Förderung wird nicht unbegrenzt bis zur Rente fortgeschrieben.
-
-### Quellen
-
-- [Bundesregierung: Reform der privaten Altersvorsorge](https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072)
-- [Altersvorsorgereformgesetz, BGBl. I 2026 Nr. 156](https://www.recht.bund.de/bgbl/1/2026/156/VO.html)
-- [Beschlossener Gesetzestext, Bundesratsdrucksache 206/26](https://dserver.bundestag.de/brd/2026/0206-26.pdf), insbesondere neue §§ 84–86 EStG und § 1 AltZertG.
-
-## Prognosen und Auszahlung
-
-Unter **Zukunft** zeigt jedes Depot eine eigene Prognose mit einem unabhängig einstellbaren Laufzeitregler von **1 bis 50 Jahren**. Die Regler verändern nur die Modellrechnung, nicht den aktuellen Depotwert oder die Sparrate. Beide Einstellungen sind Teil des gespeicherten Plans und der Sicherungen.
-
-Die gemeinsame Prognose addiert ETF und Altersvorsorge nur bei **gleicher Laufzeit**. Bei unterschiedlichen Laufzeiten erscheint stattdessen ein Hinweis mit der Möglichkeit, beide auf die längere Laufzeit zu setzen. VL und andere Anlagen sind ausgeschlossen. Ältere Pläne übernehmen beim ersten Laden ihre bisherige gemeinsame Laufzeit für beide Depots.
-
-Szenarien: **5 %, 7 % und 10 % effektive Jahresrendite**, monatliche Verzinsung, konstante Eigenbeiträge am Monatsende. Aktuelle Depotwerte sind das Startkapital.
-
-Vorsorgezulagen entstehen aus zukünftigen Modellbeiträgen eines Kalenderjahres und werden vereinfachend im Dezember gutgeschrieben. Tatsächliche Gutschriften können später erfolgen. Frühere Beiträge und mögliche nachträgliche Ansprüche daraus werden nicht rückwirkend berechnet. Zulagen stehen getrennt vom Wertzuwachs.
-
-Ohne Steuern, zusätzliche Produktkosten und Inflation; keine garantierte Entwicklung.
-
-### Brutto-Auszahlungsmodell
-
-Der 7-%-Endwert des Vorsorgedepots wird gleichmäßig über die eingestellte Auszahlung verteilt, ohne weitere Rendite: Beginn zwischen 65 und 70, Ende zwischen 85 und 100. Von 65 bis 85 sind das 20 Jahre, von 67 bis 85 sind es 18.
-
-Gesetzliche Auszahlungspläne enden frühestens mit 85 und können ihre Planraten neu festlegen. Für die Berechnung der Planrate sind mindestens 80 % des verbleibenden Kapitals geteilt durch die verbleibenden Monate vorgesehen. Die vereinfachte App-Rechnung verwendet den gesamten Betrag und keine spätere Auszahlungsrendite.
-
-Der angenommene Beginn gilt für den gezeigten Endwert und wird **nicht** aus Geburtsdatum und Prognoselaufzeit abgeleitet. Keine Zusage einer lebenslangen Rente. Leistungen aus geförderten Beiträgen werden grundsätzlich nachgelagert besteuert; eine persönliche Netto-Auszahlung wird nicht berechnet.
+Ein eindeutig benannter alter Vorsorgedepot-Eintrag wird beim Import entsprechend der bisherigen Datenübernahme zugeordnet. Uneindeutige Einträge bleiben unter **Weitere Wealth-Anlagen**. Beim manuellen Wechsel eines solchen Eintrags in die Altersvorsorge den alten Monatsanteil entsprechend anpassen, damit er nicht doppelt in Wealth zählt.
 
 ## Automatische Fortschreibung
 
-Bei ETF, Vorsorge und Notgroschen jeweils **„Automatisch fortschreiben → Einstellen“** öffnen. Die Funktion ist zunächst aus. Buchungstag (2. oder 16.) und ersten Monat bewusst wählen, damit bereits enthaltene Beiträge nicht erneut hinzukommen.
+Bei ETF und Notgroschen jeweils **„Automatisch fortschreiben → Einstellen“** öffnen. Die Funktion ist zunächst aus. Buchungstag (2. oder 16.) und ersten Monat bewusst wählen, damit bereits enthaltene Beiträge nicht erneut hinzukommen.
 
 - ETF: gespeicherte Monatsrate zum Depotwert addieren.
-- Vorsorge: Eigenbeitrag frühestens ab Startmonat addieren.
 - Notgroschen: vorgesehenen Safety-Beitrag addieren; im Zielmonat vollständig, danach gegebenenfalls 0 €.
 - Bereits verarbeitete Monate werden nicht doppelt gebucht, auch beim Wechsel zwischen dem 2. und 16.
 - Bei geschlossener App keine garantierte Hintergrundaktion. Fällige Monate werden beim nächsten Öffnen mit den bis dahin gespeicherten Beträgen nachgeholt.
 - **Keine automatischen Gewinne, Zinsen oder Fördergutschriften** auf den aktuellen Wert.
 
-Aktuelle Bestände bleiben manuell korrigierbar. Die Korrektur ist der neue Stand; bereits verarbeitete Monate werden nicht wiederholt. Nicht vor das Datum zurückplanen, bis zu dem dein Bestand Beiträge bereits enthält.
+ETF-Depotwert und Notgroschen bleiben manuell korrigierbar. Der zuvor gespeicherte Vorsorge-Depotwert und die Vorsorge-Buchungshistorie verbleiben aus Gründen der Kompatibilität in den Planungsdaten. Die Korrektur ist der neue Stand; bereits verarbeitete Monate werden nicht wiederholt. Nicht vor das Datum zurückplanen, bis zu dem dein Bestand Beiträge bereits enthält.
 
 Beim Wiederaktivieren wird eine künftige erste Buchung vorgeschlagen. Nach dem Import einer Sicherung mit aktiven Einstellungen können noch fällige Monate nachgeholt werden. Buchungsmarkierungen sind Teil der Sicherung. Die Fortschreibung führt keine echten Zahlungen aus.
 
@@ -184,7 +144,7 @@ Beim Wiederaktivieren wird eine künftige erste Buchung vorgeschlagen. Nach dem 
 
 Änderungen bleiben lokal, sofern der Browser Speicherung erlaubt. Betragsfelder durch Verlassen bestätigen; Formulare über Speichern sichern.
 
-**Export:** **••• → Sicherung exportieren** oben rechts. **Import:** **••• → Sicherung importieren**; ersetzt nach Bestätigung den lokalen Plan. Die JSON-Datei enthält alle Einträge und Einstellungen einschließlich Rhythmus, Konten, Anteile, Vorsorge, Kinder, optionalem Geburtsdatum und Buchungsmarkierungen. Der Export bietet zuerst eine verschlüsselte Sicherung mit eigenem Passwort (mindestens zwölf Zeichen) an. Unverschlüsselter Export ist ausdrücklich separat auswählbar.
+**Export:** **••• → Sicherung exportieren** oben rechts. **Import:** **••• → Sicherung importieren**; ersetzt nach Bestätigung den lokalen Plan. Die JSON-Datei enthält alle Einträge und Einstellungen einschließlich Rhythmus, Konten, Anteile, Vorsorge, Kinder und Buchungsmarkierungen. Sie kann auch Daten aus früheren Versionen enthalten, etwa ein damals gespeichertes Geburtsdatum. Der Export bietet zuerst eine verschlüsselte Sicherung mit eigenem Passwort (mindestens zwölf Zeichen) an. Unverschlüsselter Export ist ausdrücklich separat auswählbar.
 
 Ältere Sicherungen sind importierbar. Neue Sicherungen sollten mit der aktuellen App-Version geöffnet werden. Unverschlüsselte Exportdateien sind im Klartext lesbar und privat aufzubewahren. Das Sicherungspasswort verschlüsselter Exporte ist unabhängig von der sechsstelligen App-PIN; es wird beim Import abgefragt. **Niemals persönliche JSON-Dateien ins öffentliche Repository laden.**
 
@@ -225,9 +185,9 @@ Das iPhone kann das alte Icon zwischenspeichern. Vor einem eventuellen erneuten 
 
 Vorher den bisherigen Plan exportieren. ZIP entpacken und den **Inhalt des Website-Ordners** vollständig im bisherigen Repository hochladen. Gleichnamige Dateien ersetzen, neue ergänzen; index.html bleibt im Hauptverzeichnis.
 
-**Version 4.2.1 benötigt wie Version 4.0 auch pocket.css und pocket-ui.js.** Alle Dateien gemeinsam veröffentlichen, einschließlich model-v3.js, ui-v3.js, vault-crypto.js, security.js, theme.js, app.js, style.css, offline.js, sw.js, manifest.webmanifest und der unveränderten App-Icons. Die Liniensymbole sind im UI-Skript enthalten; sie benötigen keinen externen Symbolserver. Ihr Lizenztext steht in LICENSE-icons.txt.
+**Version 4.3 benötigt wie Version 4.0 auch pocket.css und pocket-ui.js.** Alle Dateien gemeinsam veröffentlichen, einschließlich model-v3.js, ui-v3.js, vault-crypto.js, security.js, theme.js, app.js, style.css, offline.js, sw.js, manifest.webmanifest und der unveränderten App-Icons. Die Liniensymbole sind im UI-Skript enthalten; sie benötigen keinen externen Symbolserver. Ihr Lizenztext steht in LICENSE-icons.txt.
 
-GitHub Pages: **Settings → Pages → Deploy from a branch → main → /(root) → Save**. Keine eigene Domain erforderlich. Nach Bereitstellung App online öffnen, offene Eingaben speichern und **„Update laden“** wählen. Unten steht **Version 4.2.1**. Auf „Offline bereit“ warten.
+GitHub Pages: **Settings → Pages → Deploy from a branch → main → /(root) → Save**. Keine eigene Domain erforderlich. Nach Bereitstellung App online öffnen, offene Eingaben speichern und **„Update laden“** wählen. Unten steht **Version 4.3**. Auf „Offline bereit“ warten.
 
 **Die bisherige Domain und der Website-Pfad müssen für die direkte Datenübernahme gleich bleiben.** Browserdaten sind an ihren bisherigen Website-Ort gebunden. Das Umbenennen der App zu Finanzplaner erfordert deshalb keine Umbenennung des GitHub-Repositorys oder der Website-Adresse. Die technischen Speicherschlüssel, die Manifest-ID und der Service-Worker-Bereich bleiben bestehen. PIN und vorhandene Passkey-Verknüpfung werden weiterverwendet. Bei einem bewussten Umzug auf eine andere Adresse vorher exportieren, dort importieren und den Schutz neu einrichten.
 

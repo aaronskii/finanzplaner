@@ -3,7 +3,7 @@
   "name": "Finanzplaner",
   "short_name": "Finanzplaner",
   "lang": "de",
-  "description": "Budgets, Sparfortschreibung, ETF-Balancer und Vorsorge-Prognosen – lokal und offline.",
+  "description": "Budgets, Konten, ETF-Balancer und Vorsorge-Zulagen – lokal und offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

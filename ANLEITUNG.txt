@@ -1,0 +1,179 @@
+FINANZPLANER – VERSION 4.3
+
+NEU IN VERSION 4.3
+
+- Die Prognoseseite „Zukunft“ entfällt. Das Menü enthält weiterhin Heute,
+  Mein Plan, Konten und Polster.
+- Unter Mein Plan > Altersvorsorge den eigenen Monatsbeitrag eintragen.
+  Bei Bedarf Kinderzahl und letztes Förderjahr je Kind ergänzen. Die
+  App zeigt die Grund- und Kinderzulage für ein volles Beitragsjahr bei
+  angenommener unmittelbarer Förderberechtigung. Danach Sparrate speichern.
+- Unter Konten lässt sich das Konto für die Vorsorge-Sparrate ändern.
+- Der Vorsorge-Depotwert wird nicht mehr automatisch fortgeschrieben. Sein
+  bisheriger Stand und die Buchungshistorie bleiben in vorhandenen Plänen.
+  Die Fortschreibung für ETF und Notgroschen bleibt verfügbar.
+
+BUDGETAUSGLEICH UND FUSSZEILE
+
+- Ein Meldungsblock unter den vier Budgetkarten zeigt den Ausgleich zwischen
+  Essentials und Wealth. Bei fehlender Deckung erscheint ein Hinweis auf
+  den offenen Betrag.
+- Die normale Fußzeile zeigt Credits an 🐭. Ausstehende oder nicht bestätigte
+  Speicherung bleibt sichtbar.
+
+SEIT VERSION 4.1
+
+- Das bisherige Menüband bleibt unten am Bildschirmrand erreichbar.
+  Der Seiteninhalt berücksichtigt den Platz der Navigation und den unteren
+  geschützten Bildschirmbereich auf dem iPhone.
+- Der Bearbeiten-Knopf beim Monatsbudget ist im Dunkelmodus dunkler gestaltet.
+  Die Darstellung im Hellmodus bleibt unverändert.
+
+UPDATE EINER BESTEHENDEN APP
+
+1. Deinen aktuellen Plan in der bisherigen App als JSON exportieren.
+   Ab Version 4.0 liegen Sicherungen im Menü ••• oben rechts.
+2. ZIP am Computer entpacken und den enthaltenen Ordner öffnen.
+3. Im bisherigen GitHub-Repository Add file > Upload files wählen.
+4. ALLE Dateien aus dem Ordner gemeinsam hochladen, nicht ZIP oder Ordner.
+   Wichtig: Die Dateien pocket.css und pocket-ui.js müssen mit hochgeladen
+   werden. Alle bisherigen Dateien ebenfalls ersetzen, einschließlich model-v3.js,
+   ui-v3.js, vault-crypto.js, security.js, theme.js, sw.js und manifest.webmanifest.
+   Gleichnamige Dateien werden ersetzt, neue ergänzt.
+5. Mit Commit changes speichern und GitHub-Bereitstellung abwarten.
+6. App mit Internet öffnen, offene Eingaben speichern und „Update laden“ wählen.
+7. In der Fußzeile steht „Version 4.3“. Auf „Offline bereit“ warten.
+
+Die bisherige Domain und der Website-Pfad sollen gleich bleiben. Der neue Name
+Finanzplaner erfordert keine Umbenennung des Repositorys oder der Website-Adresse.
+Dadurch bleiben vorhandene Browserdaten, PIN und Passkey-Verknüpfung am bisherigen
+Ort verfügbar. Das Logo bleibt unverändert; der sichtbare App-Name wird aktualisiert.
+Bei einem Umzug auf eine andere Adresse zuvor exportieren, dort importieren und
+den App-Schutz neu einrichten.
+Die bisherigen Pläne und Sicherungen aus Version 1 und 2 werden übernommen.
+Einen eindeutig erkennbaren alten Altersvorsorgedepot-Eintrag verschiebt die
+App in den eigenen Vorsorge-Bereich; er wird nicht doppelt gezählt.
+Bei unklaren Namen bleiben die Einträge unter „Weitere Wealth-Anlagen“.
+
+WICHTIG NACH DEM UPDATE
+
+- Automatische Fortschreibung lässt sich für ETF und Notgroschen über
+  „Einstellen“ konfigurieren. Den ersten Monat so wählen, dass bereits im
+  Bestand enthaltene Beiträge nicht erneut hinzukommen.
+- Bei geschlossener App werden fällige Monatsbeiträge erst beim nächsten
+  Öffnen nachgeholt. Die App führt keine echten Bankzahlungen aus.
+- Die Vorsorge-Zulagen sind eine Schätzung nach dem in der App hinterlegten
+  Modell. Nur die dir zugeordneten Kinder berücksichtigen und ihr Förderende
+  prüfen. Detaillierte Berechnungsannahmen stehen in README.md.
+
+BEDIENUNG IN VERSION 4.3
+
+- Heute: Monatsübersicht, vier Budgets und direkte Zugänge zu deinen Bausteinen.
+- Mein Plan > Alltag: Einnahmen, Essentials und Lifestyle bearbeiten.
+- Mein Plan > ETF & Anlagen: ETF-Depot, Balancer und weitere Wealth-Anlagen.
+- Mein Plan > Altersvorsorge: Eigenbeitrag, Kinderzulage und jährliche Förderung.
+- Konten: Budgetkonten, individuelle Zuordnungen und Einkommensverteilung.
+- Polster: Notgroschen, Sicherheitsstufe und Safety-Verteilung.
+- ••• oben rechts: Sicherung exportieren / Sicherung importieren.
+- Schutzsymbol oben: PIN-/Passkey-Schutz verwalten.
+- Designsymbol oben: zwischen Hell und Dunkel wechseln. Eine schon gespeicherte
+  Systemeinstellung bleibt beim Update erhalten, bis du ein Design auswählst.
+
+Pocket/Lavendel verwendet lokal eingebundene Symbole; LICENSE-icons.txt enthält
+ihre Lizenz.
+
+BISHERIGE FUNKTIONEN
+
+- Ziel- und Ist-Verteilung als Farbstreifen mit Prozentangaben; die aktuelle
+  Planung zeigt den unverplanten Anteil separat.
+- Ausgabendetails untereinander und Zahlungsrhythmen mit Monatsumrechnung.
+- Alphabetisch sortierte Alltagssymbole und korrigiertes Icon.
+- Optionaler ETF-Balancer mit Empfehlung für die nächste Sparrate ohne Verkäufe.
+- Fortschreibung für ETF und Notgroschen am 2. oder 16. mit Monatsmarkierungen.
+
+Das Icon kann auf dem iPhone zwischengespeichert sein. Vor einem eventuellen
+erneuten Hinzufügen zum Home-Bildschirm unbedingt den Plan exportieren und
+gegebenenfalls direkt in der installierten App wieder importieren.
+
+ERSTMALIGE EINRICHTUNG
+
+Öffentliches GitHub-Repository anlegen, Website-Dateien ins Hauptverzeichnis laden.
+Settings > Pages > Deploy from a branch > main > /(root) > Save.
+HTTPS-Adresse auf dem iPhone in Safari öffnen. Teilen > Zum Home-Bildschirm >
+Als Web-App öffnen (falls angeboten). App über das Symbol online starten,
+bis „Offline bereit“ erscheint. Dann im Flugmodus ohne WLAN testen.
+
+DATEN UND SICHERUNGEN
+
+Finanzdaten bleiben im jeweiligen Browser. Mit aktivem App-Schutz werden sie
+verschlüsselt gespeichert. Safari und installierte App können
+getrennte Speicher haben. Keine automatische Synchronisierung der Finanzdaten.
+Andere Nutzer auf anderen Geräten starten mit fiktiven Beispieldaten.
+Der lokale Plan kann mit einer sechsstelligen PIN geschützt werden.
+Exporte können mit einem eigenen Passwort (mindestens zwölf Zeichen) verschlüsselt
+werden. Alte unverschlüsselte JSON-Sicherungen bleiben importierbar. Exporte
+enthalten alle Planungseinstellungen, gegebenenfalls Kinderförderjahre,
+früher gespeicherte Angaben und Buchungsmarkierungen. Privat aufbewahren.
+Niemals persönliche Sicherungen in das öffentliche Repository hochladen.
+Regelmäßig exportieren: Offline-Speicherung ersetzt kein Backup.
+Neue Sicherungen mit der aktuellen App-Version öffnen.
+
+Vollständige Beschreibung: README.md
+
+ÜBERNAHME ÄLTERER PLÄNE
+
+Im Balancer stehen aktuelle Werte je ETF in Euro, Zielgewichte in Prozent.
+Die Summe der Einzelwerte muss dem Depotwert entsprechen. Ältere gespeicherte
+Prozentbestände werden beim Update einmalig passend in Euro umgerechnet.
+Beträge und Kontozuordnungen bleiben beim Update erhalten. Die automatische
+Fortschreibung bleibt für ETF und Notgroschen verfügbar. Frühere
+Versionsänderungen stehen in CHANGELOG.md.
+
+APP-SCHUTZ
+
+1. Oben das Schutzsymbol öffnen, „Schutz einrichten“ wählen.
+2. Genau sechs Ziffern als PIN eingeben und wiederholen (führende Null erlaubt).
+3. Wiederherstellungscode sicher außerhalb der App aufbewahren und bestätigen.
+4. „Schutz aktivieren“ wählen. Der vorhandene Plan wird verschlüsselt übernommen.
+5. Optional Face ID / Passkey einrichten und die Verknüpfung bestätigen.
+
+Die PIN bleibt als Offline-Alternative verfügbar. Face ID benötigt Unterstützung
+für Passkey-Verschlüsselung; iOS kann auch den Gerätecode anbieten. Die App sperrt
+beim Verlassen. Noch offene Formulare vorher speichern.
+
+PIN vergessen: Wiederherstellungscode am Sperrbildschirm verwenden und neue PIN
+setzen. Ohne PIN, Passkey oder Wiederherstellungscode ist der lokale Tresor nicht
+wiederherstellbar. Eine externe Sicherung kann nach Neueinrichtung importiert werden.
+
+Beim Export ein eigenes Sicherungspasswort mit mindestens zwölf Zeichen wählen.
+Die App-PIN ist nicht dieses Passwort. Vorhandene heruntergeladene unverschlüsselte
+Sicherungen bleiben lesbar. Schutz wird pro Browser/Gerät separat eingerichtet.
+
+Eine sechsstellige PIN besitzt begrenzte Sicherheit gegen Offline-Ausprobieren.
+Technische Grenzen und Testumfang stehen in SICHERHEIT.md.
+
+DARSTELLUNG UND SPERRBILDSCHIRM
+
+PIN- und Face-ID-Seite übernehmen das gewählte App-Design (hell oder dunkel).
+Nur die Designwahl wird zusätzlich separat gespeichert; Finanzdaten, PIN und
+Passkey-Verknüpfung bleiben geschützt. Eine gespeicherte Systemeinstellung folgt
+dem Gerätedesign. Das Designsymbol wählt eine feste helle oder dunkle Darstellung.
+
+Bei der Übernahme eines Plans aus 3.3 einmal entsperren. Dabei wird die bisher
+verschlüsselte Designwahl übernommen. Ab dem nächsten Start gilt sie auch vor
+dem Entsperren. Bis dahin folgt der Sperrbildschirm dem Gerätedesign.
+
+EINGABEN UND ENTSPERREN
+
+Neue Betragsfelder sind leer und zeigen nur einen grauen Platzhalter.
+Beim Bearbeiten eines Nullbetrags wird die Null ausgewählt, damit die erste
+Eingabe sie ersetzt. Vorhandene andere Beträge werden nicht verändert.
+
+Wenn bereits ein Passkey verknüpft ist, startet Face ID / Passkey beim Öffnen
+und bei der Rückkehr in die App automatisch. Nach Abbruch oder Fehler erscheint
+die PIN. „Stattdessen PIN verwenden“ ist sofort verfügbar. Bei Bedarf lässt sich
+Face ID erneut per Knopf starten. Ohne Passkey erscheint direkt die PIN.
+„Jetzt sperren“ führt absichtlich nicht zu sofortigem automatischem Entsperren.
+
+Unter Heute steht bei positivem angezeigtem Restbetrag „JUHUU 🐭“.
+Bei null oder Minus erscheint der Gruß nicht.

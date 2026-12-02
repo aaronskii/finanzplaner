@@ -29,21 +29,6 @@ function grantForYear(contribution,year,retirement,bonusAlreadyUsed=false){
  }
  return {base,children,bonus,total:Math.round((base+children+bonus)*100)/100};
 }
-function retirementSeries(years,annualRate,referenceMonth=month()){
- const r=state.retirement,q=Math.pow(1+annualRate,1/12)-1,n=Math.round(years*12);
- const values=[r.value],paid=[0],grants=[0];let value=r.value,totalPaid=0,totalGrant=0,yearContribution=0,bonusUsed=r.bonusReceived;
- for(let i=1;i<=n;i++){
-  const m=plusMonths(referenceMonth,i),year=Number(m.slice(0,4));
-  value*=1+q;
-  const contribution=m>=r.startMonth?r.rate:0;
-  value+=contribution;totalPaid+=contribution;yearContribution+=contribution;
-  if(m.endsWith('-12')){const g=grantForYear(yearContribution,year,r,bonusUsed);value+=g.total;totalGrant+=g.total;bonusUsed=bonusUsed||g.bonus>0;yearContribution=0;}
-  values.push(value);paid.push(totalPaid);grants.push(totalGrant);
- }
- return {values,paid,grants,value,totalPaid,totalGrant};
-}
-function retirementPayout(capital){const months=(state.retirement.payoutEnd-state.retirement.payoutStart)*12;return {months,monthly:capital/months,minimumInitial:capital*.8/months}}
-
 // V3.0-Prozentwerte einmalig in Euro übernehmen; spätere Depotänderungen skalieren sie nicht.
 function migrateBalancerValues(s){
  if(!Array.isArray(s.funds))return;
@@ -81,7 +66,8 @@ function balanceEtfs(portfolio,monthly,funds){
 function applyContributions(now=new Date()){
  if(!state||window.Vault?.locked||!state.auto||loadError)return false;
  const todayMonth=dateMonth(now),day=now.getDate(),events=[];
- for(const track of ['etf','retirement','reserve']){
+ // Retain legacy retirement balances and history in exports; the current UI manages the rate only.
+ for(const track of ['etf','reserve']){
   const a=state.auto[track];if(!a.enabled)continue;
   let m=a.lastMonth?plusMonths(a.lastMonth,1):a.firstMonth;
   let guard=0;
@@ -92,7 +78,6 @@ function applyContributions(now=new Date()){
   const plan=state.auto[event.track];if(plan.bookedMonths.includes(event.month)){plan.lastMonth=event.month;continue;}plan.bookedMonths.push(event.month);
   let amount=0;
   if(event.track==='etf'){amount=state.rate;state.portfolio=Math.round((state.portfolio+amount)*100)/100;}
-  if(event.track==='retirement'&&event.month>=state.retirement.startMonth){amount=state.retirement.rate;state.retirement.value=Math.round((state.retirement.value+amount)*100)/100;}
   if(event.track==='reserve'){
    const before=calc(event.month);amount=before.b.s;state.reserve=Math.round((state.reserve+amount)*100)/100;
    if(!before.full&&state.reserve>=before.target&&before.income>0)state.hold=event.month;
